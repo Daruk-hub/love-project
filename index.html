@@ -1,0 +1,28 @@
+<!-- Контейнер для звёздного неба -->
+<div id="stars-container"></div>
+
+<div class="card-container">
+    
+    <!-- ЭКРАН 1: Аватарка и кнопка ТикТока -->
+    <div id="firstScreen" class="screen">
+        <div class="avatar-wrapper">
+            <div class="circle-glow"></div>
+            <img class="avatar-img" src="https://cdn.phototourl.com/free/2026-06-19-ca8419b0-3d0e-4faf-b492-c053043d8d3b.jpg" alt="Ewa">
+        </div>
+        <!-- Кнопка вместо клика по всей карточке -->
+        <button class="btn btn-yes" id="tiktokBtn">Смотреть TikTok 🎬</button>
+    </div>
+
+    <!-- ЭКРАН 2: Вопрос и кнопки ДА / НЕТ (Обе стоят на месте) -->
+    <div id="questionScreen" class="screen hidden">
+        <h1 class="question">Will you be my girlfriend? 👑</h1>
+        
+        <div class="btn-group">
+            <button class="btn btn-yes" onclick="answer('Yes')">YES</button>
+            <button class="btn btn-no" onclick="answer('No')">NO</button>
+        </div>
+
+        <div id="result"></div>
+    </div>
+
+</div>
