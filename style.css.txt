@@ -1,0 +1,143 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #0b0b16;
+    color: #fff;
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#stars-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    background-color: #fff;
+    border-radius: 50%;
+    animation: blink 3s infinite ease-in-out;
+    opacity: 0.5;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 0.3; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+.card-container {
+    position: relative;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 40px 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    z-index: 10;
+    width: 90%;
+    max-width: 400px;
+}
+
+.screen {
+    transition: opacity 0.5s ease;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.avatar-wrapper {
+    position: relative;
+    width: 130px;
+    height: 130px;
+    margin: 0 auto 25px;
+}
+
+.circle-glow {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 3px solid #ff4d6d;
+    box-shadow: 0 0 20px #ff4d6d, inset 0 0 15px #ff4d6d;
+    animation: pulse 2s infinite ease-in-out;
+}
+
+.avatar-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    padding: 6px;
+    background: #0b0b16;
+    display: block;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 15px #ff4d6d; }
+    50% { transform: scale(1.04); box-shadow: 0 0 25px #ff758f; }
+}
+
+h1.question {
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+}
+
+.btn-group {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.btn {
+    padding: 12px 35px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.3s;
+}
+
+.btn-yes {
+    background-color: #ff4d6d;
+    color: white;
+}
+
+.btn-yes:hover {
+    background-color: #ff758f;
+    transform: scale(1.05);
+}
+
+/* Кнопка NO теперь статичная и никуда не бегает */
+.btn-no {
+    background-color: #4a4e69;
+    color: #fff;
+}
+
+.btn-no:hover {
+    background-color: #5a5f82;
+    transform: scale(1.05);
+}
+
+#result {
+    font-size: 1.5rem;
+    margin-top: 20px;
+    font-weight: bold;
+}
